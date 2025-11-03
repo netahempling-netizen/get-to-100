@@ -1,23 +1,39 @@
-// import { useState } from "react";
+import { useState, useEffect } from "react";
 import Actions from "./actions";
 
 function Boards({ users }) {
-  const users2 = [];
-  users.map((user) => {
-    users2.push({ name: user, number: null, bool: false });
-  });
-  console.log(users);
-  console.log(users2);
+  console.log("users", users);
+
+  const [players, setPlayers] = useState([]);
+
+  useEffect(() => {
+    const initPlayers = users.map((user, index) => {
+      return {
+        name: user,
+        isTurn: index === 0 ? true : false,
+      };
+    });
+    setPlayers(initPlayers);
+  }, [users]);
+
+  function SETURN() {
+    setPlayers((perv) => {
+      return perv.map((player) => {
+        return { ...player, isTurn: !player.isTurn };
+      });
+    });
+  }
 
   return (
     <>
-      {users2.map((user) => (
+      {players?.map((player) => (
         <div style={{ backgroundColor: "pink", margin: "20px" }}>
-          {user.name}
+          {player.name}
           <br />
-          {user.number}
+          {player.isTurn && "your turn"}
+          <br />
 
-          <Actions users2={users2} />
+          <Actions users2={player} isTurn={player.isTurn} SETURN={SETURN} />
         </div>
       ))}
     </>

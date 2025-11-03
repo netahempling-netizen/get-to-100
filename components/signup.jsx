@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Boards from "./boards";
+import Player from "./player";
 
 function Signup() {
   const [name, setName] = useState("");

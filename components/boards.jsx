@@ -2,15 +2,22 @@
 import Actions from "./actions";
 
 function Boards({ users }) {
+  const users2 = [];
+  users.map((user) => {
+    users2.push({ name: user, number: null, bool: false });
+  });
   console.log(users);
+  console.log(users2);
 
   return (
     <>
-      {users.map((user) => (
+      {users2.map((user) => (
         <div style={{ backgroundColor: "pink", margin: "20px" }}>
-          {user}
+          {user.name}
+          <br />
+          {user.number}
 
-          <Actions />
+          <Actions users2={users2} />
         </div>
       ))}
     </>
